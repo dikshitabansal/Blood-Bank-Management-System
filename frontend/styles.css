@@ -1,0 +1,137 @@
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+/* BODY */
+body{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+background:#f4f6f9;
+}
+
+/* HEADER */
+header{
+background:#c40000;
+color:white;
+text-align:center;
+padding:20px;
+font-size:12px;
+}
+
+/* MAIN */
+.main{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* CARD */
+.card{
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+text-align:center;
+width:300px;
+}
+
+.card h2{
+margin-bottom:10px;
+}
+
+.card p{
+margin-bottom:20px;
+color:#555;
+}
+
+/* BUTTON */
+.btn{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+background:#c40000;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#a00000;
+}
+
+/* FOOTER */
+footer{
+background:#c40000;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+/* FORM PAGE */
+.form-container{
+width:400px;
+margin:80px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.form-container h2{
+text-align:center;
+margin-bottom:20px;
+color:#c40000;
+}
+
+/* INPUTS */
+input, select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:12px;
+background:#c40000;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#a00000;
+}
+
+/* ERROR */
+.error{
+color:#e63946;
+font-size:13px;
+display:block;
+margin-top:-5px;
+margin-bottom:8px;
+}
+
+input.ng-valid.ng-touched{
+border:1px solid green;
+}
+
+input.ng-invalid.ng-touched{
+border:1px solid #e63946;
+}
+

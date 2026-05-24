@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html ng-app="bloodApp">
+<head>
+<title>Register</title>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="main.js"></script>
+
+<style>
+body{
+font-family:Arial;
+background:#f2f4f8;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:420px;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#d10000;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#a00000;
+}
+
+.error{
+color:red;
+font-size:12px;
+margin-top:-5px;
+margin-bottom:5px;
+}
+
+.invalid{
+border-color:red;
+}
+</style>
+</head>
+
+<body ng-controller="registerCtrl">
+
+<div class="container">
+
+<h2>Register</h2>
+
+<form name="regForm" novalidate ng-submit="register()">
+
+<!-- NAME -->
+<input type="text" name="name" ng-model="user.name"
+placeholder="Name" required
+ng-class="{'invalid': regForm.name.$dirty && regForm.name.$invalid}">
+
+<div class="error"
+ng-show="regForm.name.$dirty && regForm.name.$invalid">
+Name is required
+</div>
+
+<!-- EMAIL -->
+<input type="email" name="email" ng-model="user.email"
+placeholder="Email" required
+ng-class="{'invalid': regForm.email.$dirty && regForm.email.$invalid}">
+
+<div class="error"
+ng-show="regForm.email.$dirty && regForm.email.$invalid">
+Enter valid email
+</div>
+
+<!-- PASSWORD -->
+<input type="password" name="password" ng-model="user.password"
+placeholder="Password" ng-minlength="4" required
+ng-class="{'invalid': regForm.password.$dirty && regForm.password.$invalid}">
+
+<div class="error"
+ng-show="regForm.password.$dirty && regForm.password.$invalid">
+Minimum 4 characters required
+</div>
+
+<!-- ROLE -->
+<select name="role" ng-model="user.role" required
+ng-class="{'invalid': regForm.role.$dirty && regForm.role.$invalid}">
+<option value="">Select Role</option>
+<option value="individual">Donor</option>
+<option value="hospital">Hospital</option>
+</select>
+
+<div class="error"
+ng-show="regForm.role.$dirty && regForm.role.$invalid">
+Select a role
+</div>
+
+<!-- ================= DONOR ================= -->
+<div ng-if="user.role=='individual'">
+
+<input type="number" name="age" ng-model="donor.age"
+placeholder="Age" min="18" max="60" required
+ng-class="{'invalid': regForm.age.$dirty && regForm.age.$invalid}">
+
+<div class="error"
+ng-show="regForm.age.$dirty && regForm.age.$invalid">
+Age must be 18–60
+</div>
+
+<input type="text" name="gender" ng-model="donor.gender"
+placeholder="Gender" required
+ng-class="{'invalid': regForm.gender.$dirty && regForm.gender.$invalid}">
+
+<div class="error"
+ng-show="regForm.gender.$dirty && regForm.gender.$invalid">
+Gender required
+</div>
+
+<input type="text" name="blood" ng-model="donor.blood_group"
+placeholder="Blood Group" required
+ng-class="{'invalid': regForm.blood.$dirty && regForm.blood.$invalid}">
+
+<div class="error"
+ng-show="regForm.blood.$dirty && regForm.blood.$invalid">
+Blood group required
+</div>
+
+<input type="text" name="phone" ng-model="donor.phone"
+placeholder="Phone"
+ng-pattern="/^[6-9]\d{9}$/"
+required
+ng-class="{'invalid': regForm.phone.$dirty && regForm.phone.$invalid}">
+
+<div class="error"
+ng-show="regForm.phone.$dirty && regForm.phone.$invalid">
+Enter valid 10-digit phone number
+</div>
+
+<input type="text" name="address" ng-model="donor.address"
+placeholder="Address" required
+ng-class="{'invalid': regForm.address.$dirty && regForm.address.$invalid}">
+
+<div class="error"
+ng-show="regForm.address.$dirty && regForm.address.$invalid">
+Address required
+</div>
+
+</div>
+
+<!-- ================= HOSPITAL ================= -->
+<div ng-if="user.role=='hospital'">
+
+<input type="text" name="hname" ng-model="hospital.name"
+placeholder="Hospital Name" required
+ng-class="{'invalid': regForm.hname.$dirty && regForm.hname.$invalid}">
+
+<div class="error"
+ng-show="regForm.hname.$dirty && regForm.hname.$invalid">
+Hospital name required
+</div>
+
+<input type="text" name="location" ng-model="hospital.location"
+placeholder="Location" required
+ng-class="{'invalid': regForm.location.$dirty && regForm.location.$invalid}">
+
+<div class="error"
+ng-show="regForm.location.$dirty && regForm.location.$invalid">
+Location required
+</div>
+
+<input type="text" name="contact" ng-model="hospital.contact_no"
+placeholder="Contact"
+ng-pattern="/^[6-9]\d{9}$/"
+required
+ng-class="{'invalid': regForm.contact.$dirty && regForm.contact.$invalid}">
+
+<div class="error"
+ng-show="regForm.contact.$dirty && regForm.contact.$invalid">
+Enter valid contact number
+</div>
+
+</div>
+
+<!-- BUTTON -->
+<button type="submit" ng-disabled="regForm.$invalid">
+Register
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

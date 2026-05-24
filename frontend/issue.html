@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html ng-app="bloodApp">
+<head>
+<title>Issue Blood</title>
+<script src="angular.min.js"></script>
+<script src="main.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body ng-controller="issueCtrl">
+
+<h2>Issue Blood</h2>
+
+<select multiple ng-model="selectedUnits">
+<option ng-repeat="u in units" value="{{u.unitNo}}">
+{{u.unitNo}} - {{u.bloodGroup}}
+</option>
+</select>
+
+<button ng-click="issue()">Issue</button>
+
+</body>
+</html>

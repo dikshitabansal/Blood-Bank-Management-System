@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html ng-app="bloodApp">
+<head>
+<title>Login</title>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="main.js"></script>
+
+<style>
+body{
+font-family:Arial;
+background:#f2f4f8;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:400px;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#d10000;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#a00000;
+}
+
+.error{
+color:red;
+font-size:12px;
+margin-top:-5px;
+margin-bottom:5px;
+}
+
+.invalid{
+border-color:red;
+}
+
+.link{
+text-align:center;
+margin-top:10px;
+}
+</style>
+
+</head>
+
+<!-- 🔥 FIX HERE -->
+<body ng-controller="loginCtrl" ng-init="user={}">
+
+<div class="container">
+
+<h2>Login</h2>
+
+<form name="loginForm" ng-submit="login()" novalidate>
+
+<!-- EMAIL -->
+<input type="email" name="email"
+ng-model="user.email"
+placeholder="Email"
+required
+ng-class="{'invalid': loginForm.email.$dirty && loginForm.email.$invalid}">
+
+<div class="error"
+ng-show="loginForm.email.$dirty && loginForm.email.$error.email">
+Enter valid email
+</div>
+
+<!-- PASSWORD -->
+<input type="password" name="password"
+ng-model="user.password"
+placeholder="Password"
+ng-minlength="4"
+required
+ng-class="{'invalid': loginForm.password.$dirty && loginForm.password.$invalid}">
+
+<div class="error"
+ng-show="loginForm.password.$dirty && loginForm.password.$error.minlength">
+Password must be at least 4 characters
+</div>
+
+<!-- BUTTON -->
+<button type="submit" ng-disabled="loginForm.$invalid">
+Login
+</button>
+
+</form>
+
+<div class="link">
+<p>Don't have an account? <a href="register.html">Register</a></p>
+</div>
+
+</div>
+
+</body>
+</html>

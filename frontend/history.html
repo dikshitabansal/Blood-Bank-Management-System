@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html ng-app="bloodApp">
+<head>
+<title>Eligibility History</title>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="main.js"></script>
+
+<style>
+body{
+font-family:Arial;
+background:#f2f4f8;
+margin:0;
+}
+
+.container{
+width:80%;
+margin:30px auto;
+}
+
+.card{
+background:white;
+padding:15px;
+margin-bottom:15px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.status{
+font-weight:bold;
+}
+
+.eligible{color:green;}
+.not{color:red;}
+.temp{color:orange;}
+</style>
+
+</head>
+
+<body ng-controller="historyCtrl" ng-init="loadHistory()">
+
+<div class="container">
+
+<h2>Eligibility History</h2>
+
+<div class="card" ng-repeat="h in history">
+
+<p><b>Date:</b> {{h.date | date:'medium'}}</p>
+
+<p>
+<b>Status:</b> 
+<span class="status"
+ng-class="
+h.status=='Eligible' ? 'eligible' :
+h.status=='Temporarily Not Eligible' ? 'temp' :
+'not'
+">
+{{h.status}}
+</span>
+</p>
+
+</div>
+
+</div>
+
+</body>
+</html>

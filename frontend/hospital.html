@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html ng-app="bloodApp">
+<head>
+<title>Hospital Dashboard</title>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="main.js"></script>
+
+<style>
+body{
+font-family:Arial;
+background:#f2f4f8;
+margin:0;
+}
+
+/* HEADER */
+.header{
+background:#d10000;
+color:white;
+padding:15px;
+text-align:center;
+font-size:22px;
+}
+
+/* LAYOUT */
+.container{
+display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:220px;
+background:#1f2937;
+color:white;
+height:100vh;
+padding:20px;
+}
+
+.sidebar h3{
+margin-bottom:20px;
+}
+
+.sidebar div{
+padding:10px;
+cursor:pointer;
+border-radius:5px;
+margin-bottom:5px;
+}
+
+.sidebar div:hover{
+background:#374151;
+}
+
+/* MAIN */
+.main{
+flex:1;
+padding:20px;
+}
+
+/* CARDS */
+.cards{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+.card{
+flex:1;
+min-width:200px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+font-weight:bold;
+}
+
+/* TABLE */
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+th, td{
+padding:12px;
+text-align:left;
+border-bottom:1px solid #ddd;
+}
+
+th{
+background:#f5f5f5;
+}
+
+/* BUTTON */
+button{
+padding:6px 10px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+color:white;
+}
+
+.approve{background:green;}
+.reject{background:red;}
+.logout{
+background:#d10000;
+width:100%;
+margin-top:20px;
+padding:10px;
+}
+
+button{
+opacity:1 !important;
+pointer-events:auto !important;
+cursor:pointer !important;
+}
+</style>
+
+</head>
+
+<body ng-controller="hospitalCtrl" ng-init="init()">
+
+<div class="header">Hospital Dashboard</div>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h3>Menu</h3>
+
+<div ng-click="changeTab('dashboard')">Dashboard</div>
+<div ng-click="changeTab('donors')">Donors</div>
+<div ng-click="changeTab('requests')">Slot Requests</div>
+<div ng-click="changeTab('inventory')">Inventory</div>
+<div ng-click="changeTab('bloodRequests')">Blood Requests</div>
+<div ng-click="changeTab('certificates')">Certificates</div>
+
+
+<button class="logout" ng-click="logout()">Logout</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+    <div class="card">
+
+<h2>Welcome {{user.hospital_name || user.name}}</h2>
+
+<p><b>Email:</b> {{user.email}}</p>
+<p><b>Location:</b> {{user.location || '-'}}</p>
+<p><b>Contact:</b> {{user.contact_no || '-'}}</p>
+
+</div>
+
+<!-- DASHBOARD -->
+<div ng-if="tab=='dashboard'">
+
+</div>
+
+<!-- DONORS -->
+<div ng-if="tab=='donors'">
+
+<h2>Donors</h2>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Blood</th>
+<th>Status</th>
+</tr>
+
+<tr ng-repeat="d in donors">
+<td>{{d.name}}</td>
+<td>{{d.blood_group}}</td>
+<td>{{d.eligibility_status}}</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- SLOT REQUESTS -->
+<div ng-if="tab=='requests'">
+
+<h2>Slot Requests</h2>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+
+<tr ng-repeat="r in requests">
+  <td>{{r.name}}</td>
+  <td>{{r.request_date | date}}</td>
+  <td>
+    <button class="approve" ng-click="approve(r.request_id)">Approve</button>
+    <button class="reject" ng-click="reject(r.request_id)">Reject</button>
+  </td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- INVENTORY -->
+<div ng-if="tab=='inventory'">
+
+<h2>Blood Inventory</h2>
+
+<table>
+<tr>
+<th>Group</th>
+<th>Units</th>
+</tr>
+
+<tr ng-repeat="i in inventory">
+<td>{{i.bloodGroup}}</td> <!-- FIXED -->
+<td>{{i.units}}</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- BLOOD REQUESTS -->
+<div ng-if="tab=='bloodRequests'">
+
+<h2>Blood Requests</h2>
+
+<!-- ADD REQUEST FORM -->
+<div class="card" style="margin-bottom:20px;">
+
+<input type="text" ng-model="newRequest.patient_name" placeholder="Patient Name">
+
+<select ng-model="newRequest.blood_group">
+<option value="">Select Blood Group</option>
+<option>O+</option>
+<option>O-</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+
+<input type="number" ng-model="newRequest.units" placeholder="Units Required">
+
+<button ng-click="addRequest()" style="background:#d10000; color:white;">
+Add Request
+</button>
+</div>
+
+<!-- DISPLAY TABLE -->
+<table>
+<tr>
+<th>Patient</th>
+<th>Blood Group</th>
+<th>Units</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+
+<tr ng-repeat="b in bloodRequests">
+  <td>{{b.patient_name}}</td>
+  <td>{{b.blood_group}}</td>
+  <td>{{b.units}}</td>
+  <td>{{b.status}}</td>
+  <td>{{b.created_at | date}}</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- CERTIFICATES -->
+<div ng-if="tab=='certificates'">
+
+<h2>Certificates</h2>
+
+<table>
+<tr>
+<th>Donor</th>
+<th>Date</th>
+</tr>
+
+<tr ng-repeat="c in certificates">
+<td>{{c.name}}</td>
+<td>{{c.date | date}}</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- REPORTS -->
+<div ng-if="tab=='reports'">
+
+<h2>Reports</h2>
+
+<div class="card">
+Total Donations: {{stats.total}}
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

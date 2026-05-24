@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html ng-app="bloodApp">
+<head>
+<title>Request Slot</title>
+
+<!-- ✅ FIXED -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<script src="main.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body ng-controller="requestCtrl">
+
+<div class="form-box">
+
+<h2>Request Donation Slot</h2>
+
+<form ng-submit="submit()">
+
+<select ng-model="req.hospital_id" required>
+  <option value="">Select Hospital</option>
+
+  <option ng-repeat="h in hospitals" value="{{h.bank_id}}">
+    {{h.name}}
+  </option>
+</select>
+
+<input type="date" ng-model="req.date" required>
+
+<select ng-model="req.time_slot" required>
+  <option value="">Select Time</option>
+  <option>Morning</option>
+  <option>Afternoon</option>
+  <option>Evening</option>
+</select>
+
+<form ng-submit="submit()">
+<button type="submit">Submit</button>
+</form>
+
+</div>
+
+</body>
+</html>

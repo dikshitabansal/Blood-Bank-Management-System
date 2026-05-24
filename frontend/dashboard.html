@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html ng-app="bloodApp">
+<head>
+<title>Donor Dashboard</title>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="main.js"></script>
+
+<style>
+body{
+font-family:Arial;
+background:#f2f4f8;
+margin:0;
+}
+
+/* HEADER */
+.header{
+background:#d10000;
+color:white;
+padding:15px;
+text-align:center;
+font-size:22px;
+}
+
+/* CONTAINER */
+.container{
+width:90%;
+margin:20px auto;
+}
+
+/* CARD */
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+margin-bottom:20px;
+}
+
+/* GRID */
+.grid{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.box{
+flex:1;
+min-width:200px;
+background:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+cursor:pointer;
+transition:0.3s;
+}
+
+.box:hover{
+transform:translateY(-5px);
+}
+
+/* STATUS */
+.status{
+font-weight:bold;
+padding:6px 12px;
+border-radius:5px;
+}
+
+.eligible{
+background:#d4edda;
+color:green;
+}
+
+.not-eligible{
+background:#f8d7da;
+color:red;
+}
+
+/* LOGOUT */
+.logout{
+text-align:center;
+margin-top:20px;
+}
+
+button{
+background:#d10000;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+}
+</style>
+
+</head>
+
+<body ng-controller="dashboardCtrl" ng-init="loadUser(); loadHospitals()">
+
+<div class="header">
+Blood Bank Management System
+</div>
+
+<div class="container">
+
+<!-- PROFILE -->
+<div class="card">
+
+<h2>Welcome {{user.name}}</h2>
+
+<p><b>Email:</b> {{user.email}}</p>
+<p><b>Age:</b> {{user.age || '-'}}</p>
+<p><b>Gender:</b> {{user.gender || '-'}}</p>
+<p><b>Blood Group:</b> {{user.blood_group || '-'}}</p>
+<p><b>Phone:</b> {{user.phone || '-'}}</p>
+<p><b>Address:</b> {{user.address || '-'}}</p>
+
+<p>
+<b>Eligibility:</b>
+<span class="status"
+ng-class="{
+'eligible': user.eligibility_status=='Eligible',
+'not-eligible': user.eligibility_status=='Not Eligible'
+}">
+{{user.eligibility_status || 'Not Filled'}}
+</span>
+</p>
+
+<!-- REASONS -->
+<div ng-if="user.eligibility_reason && user.eligibility_status=='Not Eligible'">
+<p><b>Reasons:</b></p>
+<ul>
+<li ng-repeat="r in (user.eligibility_reason | jsonParse)">
+{{r}}
+</li>
+</ul>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Register to Hospital</h3>
+
+<select ng-model="selectedHospital" style="width:100%;padding:10px;margin-top:10px;">
+<option value="">Select Hospital</option>
+
+<option ng-repeat="h in hospitals" value="{{h.bank_id}}">
+{{h.name}} - {{h.location}}
+</option>
+
+</select>
+
+<br><br>
+
+<button ng-click="registerToHospital()" 
+ng-disabled="!selectedHospital">
+Register
+</button>
+
+</div>
+
+<!-- ACTIONS -->
+<div class="grid">
+
+<div class="box" ng-click="goEligibility()">
+<h3>Eligibility Form</h3>
+<p>Fill donation eligibility questionnaire</p>
+</div>
+
+<div class="box" ng-click="goRequest()">
+<h3>Request Slot</h3>
+<p>Choose hospital & time</p>
+</div>
+
+<div class="box" ng-click="goCertificates()">
+<h3>Certificates</h3>
+<p>Download donation certificates</p>
+</div>
+
+<div class="box" ng-click="goHistory()">
+<h3>History</h3>
+<p>View eligibility history</p>
+</div>
+
+</div>
+
+<!-- LOGOUT -->
+<div class="logout">
+<button ng-click="logout()">Logout</button>
+</div>
+
+</div>
+
+</body>
+</html>
